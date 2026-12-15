@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}My orders{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">YOUR ORDER HISTORY</span><h1>Made with <em>good taste.</em></h1><p>Past orders and delivery updates, all together.</p></section>
+{% if orders %}<div class="order-list">{% for order in orders %}
+  <article class="order-card"><div class="order-topline"><span>ORDER #{{ order.id }}</span><span>{{ order.created_at }}</span></div><div class="order-main"><div><h2>₹{{ '%.2f'|format(order.total) }}</h2><p>{{ order.status }}</p></div><div class="order-status"><span class="status-pill">{{ order.payment_status or 'Payment pending' }}</span><a class="text-link" href="{{ url_for('track_order', order_id=order.id) }}">Track order <span>→</span></a></div></div></article>
+{% endfor %}</div>
+{% else %}<section class="empty-panel"><div class="empty-icon">↗</div><h2>No orders just yet.</h2><p>Once something good is on its way, you will find it here.</p><a class="button button-dark" href="{{ url_for('restaurants') }}">Find a restaurant <span>→</span></a></section>{% endif %}
+{% endblock %}

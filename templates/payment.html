@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Demo payment{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">ONE LAST STEP</span><h1>Payment, <em>made simple.</em></h1><p>Order #{{ order.id }} · ₹{{ '%.2f'|format(order.total) }}</p></section>
+<div class="form-card payment-card"><div class="demo-banner"><span>DEMO ONLY</span><p>Every payment in this project is simulated. No real money is charged and no card or UPI details are collected.</p></div>
+{% if payment %}
+  <div class="payment-result"><span class="eyebrow">PAYMENT RECORDED</span><h2>{{ payment.status }}</h2><p>Method: {{ payment.method }}</p>{% if payment.transaction_id %}<p>Demo transaction ID: {{ payment.transaction_id }}</p>{% endif %}<a class="button button-dark" href="{{ url_for('track_order', order_id=order.id) }}">Track your order <span>→</span></a></div>
+{% else %}
+  <h2>Choose how you would like to pay</h2><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="method">Payment method</label><select id="method" name="method" required><option value="UPI">UPI (simulated)</option><option value="Card (Demo)">Card (demo only)</option><option value="Cash on Delivery">Cash on delivery</option></select>
+    <p class="muted">UPI and demo card record a simulated payment. Cash on delivery remains pending until collected.</p><button class="button button-dark button-wide" type="submit">Confirm demo payment · ₹{{ '%.2f'|format(order.total) }} <span>→</span></button>
+  </form>
+{% endif %}</div>
+{% endblock %}

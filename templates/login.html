@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="form-layout"><div class="form-aside"><span class="eyebrow">GOOD TO SEE YOU</span><h1>Your next meal<br>is just a <em>login away.</em></h1><p>Pick up where you left off. Your favourites are waiting.</p></div>
+<div class="form-card"><span class="eyebrow">WELCOME BACK</span><h2>Log in to your account</h2><p class="form-intro">Enter the email and password you registered with.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="email">Email address</label><input id="email" type="email" name="email" autocomplete="email" required>
+  <label for="password">Password</label><input id="password" type="password" name="password" autocomplete="current-password" required>
+  <button class="button button-dark button-wide" type="submit">Log in <span>→</span></button>
+</form><p class="form-switch">New around here? <a href="{{ url_for('register') }}">Create an account</a></p></div></section>
+{% endblock %}

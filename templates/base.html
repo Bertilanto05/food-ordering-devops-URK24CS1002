@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c34">
+  <title>{% block title %}Basil &amp; Board{% endblock %} | Food Ordering</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">B</span><span>Basil <b>&amp; Board</b></span></a>
+    <nav aria-label="Main navigation">
+      <a href="{{ url_for('restaurants') }}">Restaurants</a>
+      <a href="{{ url_for('cart') }}">Cart</a>
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('my_orders') }}">My Orders</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <form class="nav-form" method="post" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="nav-link" type="submit">Log out</button>
+        </form>
+      {% elif session.get('admin_username') %}
+        <a href="{{ url_for('delivery_management') }}">Admin dashboard</a>
+        <a href="{{ url_for('restaurant_management') }}">Manage restaurants</a>
+        <a href="{{ url_for('menu_management') }}">Manage menu</a>
+        <form class="nav-form" method="post" action="{{ url_for('admin_logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="nav-link" type="submit">Admin log out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('login') }}">Log in</a>
+        <a class="nav-cta" href="{{ url_for('register') }}">Create account</a>
+        <a href="{{ url_for('admin_login') }}">Admin</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="page-shell">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" role="status">
+          {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer"><span>Thoughtful food, delivered simply.</span><a href="{{ url_for('admin_login') }}">Administrator access</a><small>Demo project · Payments are simulated</small></footer>
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+</html>

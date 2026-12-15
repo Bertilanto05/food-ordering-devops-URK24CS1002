@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Administrator login{% endblock %}
+{% block content %}
+<section class="form-layout"><div class="form-aside"><span class="eyebrow">STAFF ACCESS</span><h1>Behind the<br><em>good stuff.</em></h1><p>Sign in to manage restaurants, menus, and delivery progress.</p></div>
+<div class="form-card"><span class="eyebrow">ADMINISTRATOR</span><h2>Sign in</h2><p class="form-intro">This area is for authorized project administrators.</p><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="username">Username</label><input id="username" name="username" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" name="password" autocomplete="current-password" required><button class="button button-dark button-wide" type="submit">Administrator login <span>→</span></button>
+</form></div></section>
+{% endblock %}

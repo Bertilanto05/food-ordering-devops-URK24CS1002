@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Create your account{% endblock %}
+{% block content %}
+<section class="form-layout"><div class="form-aside"><span class="eyebrow">WELCOME TO THE TABLE</span><h1>Make room<br>for <em>something good.</em></h1><p>Create an account to save your details and keep your orders close.</p></div>
+<div class="form-card"><span class="eyebrow">GET STARTED</span><h2>Create your account</h2><p class="form-intro">It only takes a moment.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="name">Full name</label><input id="name" name="name" autocomplete="name" required maxlength="100">
+  <label for="email">Email address</label><input id="email" type="email" name="email" autocomplete="email" required maxlength="254">
+  <label for="password">Password</label><input id="password" type="password" name="password" autocomplete="new-password" required minlength="8">
+  <label for="phone">Phone <span class="optional">(optional)</span></label><input id="phone" name="phone" autocomplete="tel" maxlength="30">
+  <label for="address">Delivery address <span class="optional">(optional)</span></label><textarea id="address" name="address" autocomplete="street-address" rows="3" maxlength="300"></textarea>
+  <button class="button button-dark button-wide" type="submit">Create account <span>→</span></button>
+</form><p class="form-switch">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p></div></section>
+{% endblock %}

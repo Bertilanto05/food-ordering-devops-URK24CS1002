@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ restaurant.name }} menu{% endblock %}
+{% block content %}
+<section class="page-heading"><a class="back-link" href="{{ url_for('restaurants') }}">← All restaurants</a><span class="eyebrow">FROM THE KITCHEN OF</span><h1>{{ restaurant.name }}</h1><p>{{ restaurant.description }} <span class="location-dot">·</span> {{ restaurant.address }}</p></section>
+<div class="menu-grid">
+  {% for item in items %}
+    <article class="menu-card"><div class="menu-art art-{{ loop.index }}"><span>{{ ['✳', '◉', '✿', '◆'][loop.index0 % 4] }}</span></div><div class="menu-copy"><div><span class="card-kicker">MADE FRESH</span><h2>{{ item.name }}</h2><p>{{ item.description }}</p></div><div class="menu-card-bottom"><strong>₹{{ '%.2f'|format(item.price) }}</strong><form method="post" action="{{ url_for('add_to_cart', item_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-dark" type="submit">Add to cart <span>+</span></button></form></div></div></article>
+  {% else %}<p class="empty-state">This kitchen is preparing its menu. Please check again soon.</p>{% endfor %}
+</div>
+{% endblock %}

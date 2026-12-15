@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Delivery management{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">ADMINISTRATION</span><h1>Delivery <em>control room.</em></h1><p>Assign a delivery person and keep the customer’s order progress up to date.</p><div class="admin-links"><a href="{{ url_for('restaurant_management') }}">Manage restaurants →</a><a href="{{ url_for('menu_management') }}">Manage menu →</a></div></section>
+<div class="admin-layout"><section class="form-card admin-form"><span class="eyebrow">ASSIGN OR UPDATE</span><h2>Delivery details</h2><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="order_id">Order number</label><input id="order_id" type="number" name="order_id" min="1" required><label for="delivery_person">Delivery person</label><input id="delivery_person" name="delivery_person" maxlength="100" required><label for="phone">Contact phone</label><input id="phone" name="phone" maxlength="30"><label for="status">Delivery status</label><select id="status" name="status">{% for status in delivery_statuses %}<option value="{{ status }}">{{ status }}</option>{% endfor %}</select>
+  <button class="button button-dark button-wide" type="submit">Save delivery details <span>→</span></button>
+</form></section>
+<section class="admin-orders"><div class="section-heading compact-heading"><div><span class="eyebrow">LIVE ORDER LIST</span><h2>All orders</h2></div></div>
+{% if orders %}<div class="admin-order-list">{% for order in orders %}<article class="admin-order"><div class="order-topline"><span>ORDER #{{ order.id }}</span><span>{{ order.created_at }}</span></div><div class="admin-order-details"><div><small>ORDER STATUS</small><strong>{{ order.status }}</strong></div><div><small>PAYMENT</small><strong>{{ order.payment_status or 'Pending' }}</strong></div><div><small>DELIVERY PERSON</small><strong>{{ order.delivery_person or 'Not assigned' }}</strong></div><div><small>DELIVERY STATUS</small><strong>{{ order.delivery_status or 'Pending' }}</strong></div><div><small>TOTAL</small><strong>₹{{ '%.2f'|format(order.total) }}</strong></div></div></article>{% endfor %}</div>{% else %}<p class="empty-state">Orders will appear here after customers check out.</p>{% endif %}</section></div>
+{% endblock %}

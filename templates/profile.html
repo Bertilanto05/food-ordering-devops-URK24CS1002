@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Your profile{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">YOUR DETAILS</span><h1>A little about <em>you.</em></h1><p>Keep your contact and delivery details up to date.</p></section>
+<div class="form-card profile-card"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="name">Full name</label><input id="name" name="name" value="{{ user.name }}" required maxlength="100">
+  <label for="email">Email address</label><input id="email" type="email" value="{{ user.email }}" disabled><small class="field-help">Email addresses cannot be changed here.</small>
+  <label for="phone">Phone</label><input id="phone" name="phone" value="{{ user.phone or '' }}" maxlength="30">
+  <label for="address">Delivery address</label><textarea id="address" name="address" rows="4" maxlength="300">{{ user.address or '' }}</textarea>
+  <button class="button button-dark" type="submit">Save changes <span>→</span></button>
+</form></div>
+{% endblock %}

@@ -1,0 +1,22 @@
+# Python environments and bytecode
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Test/build/editor files
+.pytest_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+
+# Keep the assignment's local SQLite database available unless intentionally removed.

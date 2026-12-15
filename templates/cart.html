@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Your cart{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">THE GOOD STUFF</span><h1>Your <em>basket.</em></h1><p>Take a final look. Update quantities or remove items here.</p></section>
+{% if items %}
+<div class="cart-layout"><section class="cart-panel"><form method="post" action="{{ url_for('update_cart') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="cart-items">{% for row in items %}<article class="cart-row"><div class="cart-item-art art-{{ loop.index }}"><span>✳</span></div><div class="cart-item-copy"><h2>{{ row.item.name }}</h2><p>₹{{ '%.2f'|format(row.item.price) }} each</p>{% if not row.item.available %}<p class="form-error">Currently unavailable. Remove this item to continue.</p>{% endif %}<label for="qty-{{ row.item.id }}">Quantity <span class="optional">(0 removes)</span></label><input id="qty-{{ row.item.id }}" class="quantity-input" type="number" min="0" max="50" name="{{ row.item.id }}" value="{{ row.quantity }}" required></div><strong class="row-subtotal">₹{{ '%.2f'|format(row.subtotal) }}</strong></article>{% endfor %}</div>
+  <button class="button button-outline" type="submit">Update basket</button>
+</form></section><aside class="summary-card"><span class="eyebrow">ORDER SUMMARY</span><div class="summary-line"><span>{{ items|length }} item{% if items|length != 1 %}s{% endif %}</span><span>₹{{ '%.2f'|format(total) }}</span></div><div class="summary-total"><span>Total</span><strong>₹{{ '%.2f'|format(total) }}</strong></div><a class="button button-dark button-wide" href="{{ url_for('checkout') }}">Continue to checkout <span>→</span></a><p class="muted">Payments are simulated for this demonstration.</p></aside></div>
+{% else %}<section class="empty-panel"><div class="empty-icon">✳</div><h2>Your basket is taking a breather.</h2><p>Find something lovely to eat and it will show up here.</p><a class="button button-dark" href="{{ url_for('restaurants') }}">Browse restaurants <span>→</span></a></section>{% endif %}
+{% endblock %}

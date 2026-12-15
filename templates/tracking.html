@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Track order {{ order.id }}{% endblock %}
+{% block content %}
+<section class="page-heading"><a class="back-link" href="{{ url_for('my_orders') }}">← My orders</a><span class="eyebrow">YOUR FOOD IS ON ITS WAY</span><h1>Order <em>#{{ order.id }}</em></h1><p>Placed {{ order.created_at }}</p></section>
+<div class="tracking-layout"><section class="tracking-card"><div class="track-heading"><div><span class="eyebrow">DELIVERY PROGRESS</span><h2>{{ delivery.status if delivery else order.status }}</h2></div><span class="status-pill">{{ payment.status if payment else 'Payment pending' }}</span></div>
+  <ol class="progress-list">
+    {% set current = delivery.status if delivery else order.status %}
+    {% set progress = {'Awaiting Payment': 0, 'Order Placed': 0, 'Confirmed': 1, 'Assigned': 1, 'Picked Up': 2, 'Out for Delivery': 3, 'Delivered': 4} %}
+    {% set steps = ['Order placed', 'Confirmed', 'Picked up', 'Out for delivery', 'Delivered'] %}
+    {% for step in steps %}<li class="{% if loop.index0 <= progress.get(current, 0) %}complete{% endif %}"><span class="progress-dot">{% if loop.index0 < progress.get(current, 0) %}✓{% else %}{{ '%02d'|format(loop.index) }}{% endif %}</span><span>{{ step }}</span></li>{% endfor %}
+  </ol>
+  {% if delivery %}<div class="delivery-contact"><span class="eyebrow">YOUR DELIVERY PERSON</span><h3>{{ delivery.delivery_person }}</h3><p>{{ delivery.phone or 'Contact number not provided' }}</p></div>{% else %}<p class="muted">A delivery person has not been assigned yet.</p>{% endif %}
+</section><aside class="tracking-card order-detail"><span class="eyebrow">IN THIS ORDER</span>{% for item in items %}<div class="detail-line"><span>{{ item.item_name }} × {{ item.quantity }}</span><span>₹{{ '%.2f'|format(item.price * item.quantity) }}</span></div>{% endfor %}<div class="summary-total"><span>Total</span><strong>₹{{ '%.2f'|format(order.total) }}</strong></div><p>Delivering to: {{ order.customer_address }}</p><p class="muted">Payment status: {{ payment.status if payment else 'Pending' }}{% if payment %} · {{ payment.method }}{% endif %}</p></aside></div>
+{% endblock %}
